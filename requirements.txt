@@ -1,0 +1,8 @@
+# Untuk menjalankan aplikasi
+flask>=3.0
+# Untuk melatih ulang dan mengevaluasi model (model/train.py)
+scikit-learn>=1.4
+pandas>=2.0
+matplotlib>=3.8
+# Untuk pengujian
+pytest>=8.0
