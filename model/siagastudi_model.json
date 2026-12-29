@@ -1,0 +1,118 @@
+{
+ "versi": "2.0",
+ "dataset": "UCI Predict Students' Dropout and Academic Success",
+ "label": {
+  "ips1": "IPS semester 1",
+  "mk_lulus1": "MK lulus semester 1",
+  "mk_gagal1": "MK tidak lulus semester 1",
+  "rasio_lulus1": "Rasio kelulusan MK semester 1",
+  "mk_tanpa_ujian1": "MK tanpa ujian semester 1",
+  "ips2": "IPS semester 2",
+  "mk_lulus2": "MK lulus semester 2",
+  "mk_gagal2": "MK tidak lulus semester 2",
+  "rasio_lulus2": "Rasio kelulusan MK semester 2",
+  "mk_tanpa_ujian2": "MK tanpa ujian semester 2",
+  "tunggakan": "Menunggak pembayaran",
+  "ukt_lancar": "UKT dibayar tepat waktu",
+  "beasiswa": "Penerima beasiswa",
+  "usia_masuk": "Usia saat masuk"
+ },
+ "tahap": {
+  "awal": {
+   "fitur": [
+    "ips1",
+    "mk_gagal1",
+    "rasio_lulus1",
+    "tunggakan",
+    "ukt_lancar",
+    "beasiswa",
+    "usia_masuk"
+   ],
+   "mean": [
+    2.1232446088649852,
+    1.5608929076010172,
+    0.6971163983389189,
+    0.11669963266459452,
+    0.883017801638881,
+    0.2452670245832156,
+    23.192992370726195
+   ],
+   "scale": [
+    0.9762623784777642,
+    1.9843715159211806,
+    0.3670655001594837,
+    0.3210620320133568,
+    0.32139907222597336,
+    0.430245408151339,
+    7.421991147160302
+   ],
+   "coef": [
+    -0.06204307702217231,
+    0.8092363611057949,
+    -0.6728830707556104,
+    0.22707594961942165,
+    -0.7354900606596569,
+    -0.2952950805455205,
+    0.26692573480123666
+   ],
+   "intercept": -0.2150080263867437,
+   "metrik": {
+    "accuracy": 0.8441,
+    "precision": 0.7517,
+    "recall": 0.7676,
+    "f1": 0.7596,
+    "auc": 0.8976
+   }
+  },
+  "lanjut": {
+   "fitur": [
+    "mk_gagal1",
+    "ips2",
+    "mk_gagal2",
+    "rasio_lulus2",
+    "tunggakan",
+    "ukt_lancar",
+    "beasiswa",
+    "usia_masuk"
+   ],
+   "mean": [
+    1.5608929076010172,
+    2.041958348319112,
+    1.7900536874823396,
+    0.6601090252834348,
+    0.11669963266459452,
+    0.883017801638881,
+    0.2452670245832156,
+    23.192992370726195
+   ],
+   "scale": [
+    1.9843715159211806,
+    1.0472060860632582,
+    2.1448671053546695,
+    0.3839564478794537,
+    0.3210620320133568,
+    0.32139907222597336,
+    0.430245408151339,
+    7.421991147160302
+   ],
+   "coef": [
+    0.4241848196369585,
+    -0.11891167424009136,
+    0.6170896442112411,
+    -0.7880522189121171,
+    0.19981458212429953,
+    -0.6978303424555848,
+    -0.24850786571188935,
+    0.2866106125079423
+   ],
+   "intercept": -0.2695931416691777,
+   "metrik": {
+    "accuracy": 0.8712,
+    "precision": 0.776,
+    "recall": 0.8415,
+    "f1": 0.8074,
+    "auc": 0.9252
+   }
+  }
+ }
+}

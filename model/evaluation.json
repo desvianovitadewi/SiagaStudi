@@ -1,0 +1,434 @@
+{
+ "dataset": {
+  "nama": "UCI Predict Students' Dropout and Academic Success",
+  "n": 4424,
+  "dropout": 1421,
+  "bukan_dropout": 3003,
+  "n_latih": 3539,
+  "n_uji": 885
+ },
+ "perbandingan": [
+  {
+   "paket": "Tahap awal (7 fitur, akhir semester 1)",
+   "model": "Baseline (selalu tidak berisiko)",
+   "accuracy": 0.6791,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "auc": 0.5,
+   "cv_recall": 0.0,
+   "cv_recall_sd": 0.0,
+   "cv_f1": 0.0,
+   "cv_auc": 0.5
+  },
+  {
+   "paket": "Tahap awal (7 fitur, akhir semester 1)",
+   "model": "Logistic Regression",
+   "accuracy": 0.8441,
+   "precision": 0.7517,
+   "recall": 0.7676,
+   "f1": 0.7596,
+   "auc": 0.8976,
+   "cv_recall": 0.7643,
+   "cv_recall_sd": 0.0117,
+   "cv_f1": 0.7523,
+   "cv_auc": 0.8858
+  },
+  {
+   "paket": "Tahap awal (7 fitur, akhir semester 1)",
+   "model": "Random Forest",
+   "accuracy": 0.8,
+   "precision": 0.6646,
+   "recall": 0.7606,
+   "f1": 0.7094,
+   "auc": 0.8691,
+   "cv_recall": 0.7495,
+   "cv_recall_sd": 0.0238,
+   "cv_f1": 0.7146,
+   "cv_auc": 0.8596
+  },
+  {
+   "paket": "Tahap awal (7 fitur, akhir semester 1)",
+   "model": "Gradient Boosting",
+   "accuracy": 0.8237,
+   "precision": 0.7092,
+   "recall": 0.7641,
+   "f1": 0.7356,
+   "auc": 0.8884,
+   "cv_recall": 0.7622,
+   "cv_recall_sd": 0.0122,
+   "cv_f1": 0.7374,
+   "cv_auc": 0.8773
+  },
+  {
+   "paket": "Tahap lanjut (8 fitur, akhir semester 2)",
+   "model": "Baseline (selalu tidak berisiko)",
+   "accuracy": 0.6791,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "auc": 0.5,
+   "cv_recall": 0.0,
+   "cv_recall_sd": 0.0,
+   "cv_f1": 0.0,
+   "cv_auc": 0.5
+  },
+  {
+   "paket": "Tahap lanjut (8 fitur, akhir semester 2)",
+   "model": "Logistic Regression",
+   "accuracy": 0.8712,
+   "precision": 0.776,
+   "recall": 0.8415,
+   "f1": 0.8074,
+   "auc": 0.9252,
+   "cv_recall": 0.8114,
+   "cv_recall_sd": 0.0107,
+   "cv_f1": 0.7862,
+   "cv_auc": 0.9124
+  },
+  {
+   "paket": "Tahap lanjut (8 fitur, akhir semester 2)",
+   "model": "Random Forest",
+   "accuracy": 0.8565,
+   "precision": 0.754,
+   "recall": 0.8204,
+   "f1": 0.7858,
+   "auc": 0.9199,
+   "cv_recall": 0.784,
+   "cv_recall_sd": 0.0126,
+   "cv_f1": 0.772,
+   "cv_auc": 0.9062
+  },
+  {
+   "paket": "Tahap lanjut (8 fitur, akhir semester 2)",
+   "model": "Gradient Boosting",
+   "accuracy": 0.8644,
+   "precision": 0.768,
+   "recall": 0.8275,
+   "f1": 0.7966,
+   "auc": 0.9216,
+   "cv_recall": 0.7882,
+   "cv_recall_sd": 0.0075,
+   "cv_f1": 0.7771,
+   "cv_auc": 0.9036
+  },
+  {
+   "paket": "Semua fitur dataset (36 fitur)",
+   "model": "Baseline (selalu tidak berisiko)",
+   "accuracy": 0.6791,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0,
+   "auc": 0.5,
+   "cv_recall": 0.0,
+   "cv_recall_sd": 0.0,
+   "cv_f1": 0.0,
+   "cv_auc": 0.5
+  },
+  {
+   "paket": "Semua fitur dataset (36 fitur)",
+   "model": "Logistic Regression",
+   "accuracy": 0.8734,
+   "precision": 0.7867,
+   "recall": 0.831,
+   "f1": 0.8082,
+   "auc": 0.9272,
+   "cv_recall": 0.8191,
+   "cv_recall_sd": 0.0042,
+   "cv_f1": 0.7971,
+   "cv_auc": 0.9185
+  },
+  {
+   "paket": "Semua fitur dataset (36 fitur)",
+   "model": "Random Forest",
+   "accuracy": 0.8836,
+   "precision": 0.8339,
+   "recall": 0.7958,
+   "f1": 0.8144,
+   "auc": 0.9307,
+   "cv_recall": 0.779,
+   "cv_recall_sd": 0.0095,
+   "cv_f1": 0.8025,
+   "cv_auc": 0.9225
+  },
+  {
+   "paket": "Semua fitur dataset (36 fitur)",
+   "model": "Gradient Boosting",
+   "accuracy": 0.8757,
+   "precision": 0.8085,
+   "recall": 0.8028,
+   "f1": 0.8057,
+   "auc": 0.9295,
+   "cv_recall": 0.7825,
+   "cv_recall_sd": 0.0072,
+   "cv_f1": 0.802,
+   "cv_auc": 0.9243
+  }
+ ],
+ "final": {
+  "awal": {
+   "fitur": [
+    "ips1",
+    "mk_gagal1",
+    "rasio_lulus1",
+    "tunggakan",
+    "ukt_lancar",
+    "beasiswa",
+    "usia_masuk"
+   ],
+   "metrik": {
+    "accuracy": 0.8441,
+    "precision": 0.7517,
+    "recall": 0.7676,
+    "f1": 0.7596,
+    "auc": 0.8976
+   },
+   "confusion": [
+    [
+     529,
+     72
+    ],
+    [
+     66,
+     218
+    ]
+   ],
+   "ambang": [
+    {
+     "ambang": 0.3,
+     "accuracy": 0.7887,
+     "precision": 0.6216,
+     "recall": 0.8732,
+     "f1": 0.7262,
+     "auc": 0.8976,
+     "ditandai": 399
+    },
+    {
+     "ambang": 0.4,
+     "accuracy": 0.8203,
+     "precision": 0.6741,
+     "recall": 0.8521,
+     "f1": 0.7527,
+     "auc": 0.8976,
+     "ditandai": 359
+    },
+    {
+     "ambang": 0.5,
+     "accuracy": 0.8441,
+     "precision": 0.7517,
+     "recall": 0.7676,
+     "f1": 0.7596,
+     "auc": 0.8976,
+     "ditandai": 290
+    },
+    {
+     "ambang": 0.6,
+     "accuracy": 0.8441,
+     "precision": 0.7944,
+     "recall": 0.6937,
+     "f1": 0.7406,
+     "auc": 0.8976,
+     "ditandai": 248
+    },
+    {
+     "ambang": 0.7,
+     "accuracy": 0.8508,
+     "precision": 0.8551,
+     "recall": 0.6444,
+     "f1": 0.7349,
+     "auc": 0.8976,
+     "ditandai": 214
+    }
+   ],
+   "keadilan": [
+    {
+     "atribut": "Gender",
+     "kelompok": "Laki-laki",
+     "n": 321,
+     "dropout": 146,
+     "accuracy": 0.8193,
+     "precision": 0.8099,
+     "recall": 0.7877,
+     "f1": 0.7986,
+     "auc": 0.8829
+    },
+    {
+     "atribut": "Gender",
+     "kelompok": "Perempuan",
+     "n": 564,
+     "dropout": 138,
+     "accuracy": 0.8582,
+     "precision": 0.6959,
+     "recall": 0.7464,
+     "f1": 0.7203,
+     "auc": 0.8989
+    },
+    {
+     "atribut": "Usia masuk",
+     "kelompok": "Usia masuk <= 22",
+     "n": 596,
+     "dropout": 132,
+     "accuracy": 0.8372,
+     "precision": 0.6378,
+     "recall": 0.6136,
+     "f1": 0.6255,
+     "auc": 0.8435
+    },
+    {
+     "atribut": "Usia masuk",
+     "kelompok": "Usia masuk > 22",
+     "n": 289,
+     "dropout": 152,
+     "accuracy": 0.8581,
+     "precision": 0.8405,
+     "recall": 0.9013,
+     "f1": 0.8698,
+     "auc": 0.9424
+    }
+   ],
+   "brier": 0.1189,
+   "bobot": {
+    "ips1": -0.062,
+    "mk_gagal1": 0.8092,
+    "rasio_lulus1": -0.6729,
+    "tunggakan": 0.2271,
+    "ukt_lancar": -0.7355,
+    "beasiswa": -0.2953,
+    "usia_masuk": 0.2669
+   }
+  },
+  "lanjut": {
+   "fitur": [
+    "mk_gagal1",
+    "ips2",
+    "mk_gagal2",
+    "rasio_lulus2",
+    "tunggakan",
+    "ukt_lancar",
+    "beasiswa",
+    "usia_masuk"
+   ],
+   "metrik": {
+    "accuracy": 0.8712,
+    "precision": 0.776,
+    "recall": 0.8415,
+    "f1": 0.8074,
+    "auc": 0.9252
+   },
+   "confusion": [
+    [
+     532,
+     69
+    ],
+    [
+     45,
+     239
+    ]
+   ],
+   "ambang": [
+    {
+     "ambang": 0.3,
+     "accuracy": 0.8169,
+     "precision": 0.6548,
+     "recall": 0.9085,
+     "f1": 0.7611,
+     "auc": 0.9252,
+     "ditandai": 394
+    },
+    {
+     "ambang": 0.4,
+     "accuracy": 0.8542,
+     "precision": 0.7259,
+     "recall": 0.8768,
+     "f1": 0.7943,
+     "auc": 0.9252,
+     "ditandai": 343
+    },
+    {
+     "ambang": 0.5,
+     "accuracy": 0.8712,
+     "precision": 0.776,
+     "recall": 0.8415,
+     "f1": 0.8074,
+     "auc": 0.9252,
+     "ditandai": 308
+    },
+    {
+     "ambang": 0.6,
+     "accuracy": 0.878,
+     "precision": 0.8284,
+     "recall": 0.7817,
+     "f1": 0.8043,
+     "auc": 0.9252,
+     "ditandai": 268
+    },
+    {
+     "ambang": 0.7,
+     "accuracy": 0.8847,
+     "precision": 0.8957,
+     "recall": 0.7254,
+     "f1": 0.8016,
+     "auc": 0.9252,
+     "ditandai": 230
+    }
+   ],
+   "keadilan": [
+    {
+     "atribut": "Gender",
+     "kelompok": "Laki-laki",
+     "n": 321,
+     "dropout": 146,
+     "accuracy": 0.8349,
+     "precision": 0.7888,
+     "recall": 0.8699,
+     "f1": 0.8274,
+     "auc": 0.9147
+    },
+    {
+     "atribut": "Gender",
+     "kelompok": "Perempuan",
+     "n": 564,
+     "dropout": 138,
+     "accuracy": 0.8918,
+     "precision": 0.7619,
+     "recall": 0.8116,
+     "f1": 0.786,
+     "auc": 0.9223
+    },
+    {
+     "atribut": "Usia masuk",
+     "kelompok": "Usia masuk <= 22",
+     "n": 596,
+     "dropout": 132,
+     "accuracy": 0.8641,
+     "precision": 0.6783,
+     "recall": 0.7348,
+     "f1": 0.7055,
+     "auc": 0.8803
+    },
+    {
+     "atribut": "Usia masuk",
+     "kelompok": "Usia masuk > 22",
+     "n": 289,
+     "dropout": 152,
+     "accuracy": 0.8858,
+     "precision": 0.8606,
+     "recall": 0.9342,
+     "f1": 0.8959,
+     "auc": 0.9636
+    }
+   ],
+   "brier": 0.0987,
+   "bobot": {
+    "mk_gagal1": 0.4242,
+    "ips2": -0.1189,
+    "mk_gagal2": 0.6171,
+    "rasio_lulus2": -0.7881,
+    "tunggakan": 0.1998,
+    "ukt_lancar": -0.6978,
+    "beasiswa": -0.2485,
+    "usia_masuk": 0.2866
+   }
+  }
+ }
+}
