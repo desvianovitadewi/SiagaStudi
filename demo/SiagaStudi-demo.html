@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiagaStudi</title>
+<style>
+:root{--ink:#14232f;--ink2:#3c4f5c;--muted:#6b7c88;--line:#dbe3e8;--bg:#f3f6f7;--card:#fff;--brand:#0f5c63;--brand2:#13808a;
+--low:#2f8a5b;--mid:#b8780f;--high:#c0392b;--lowbg:#e7f4ec;--midbg:#fbf1df;--highbg:#f9e5e2}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+header{background:var(--brand);color:#fff;padding:14px 26px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{width:38px;height:38px;border-radius:10px;background:#fff;display:grid;place-items:center}
+.logo svg{width:24px;height:24px}
+header h1{margin:0;font-size:21px}
+header p{margin:1px 0 0;font-size:12.5px;opacity:.85}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+nav button{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;padding:7px 13px;border-radius:8px;cursor:pointer;font-size:14px}
+nav button.on{background:#fff;color:var(--brand);border-color:#fff;font-weight:600}
+.who{font-size:13px;opacity:.9;margin-left:8px}
+main{max-width:1200px;margin:0 auto;padding:22px 20px 40px}
+.tab{display:none}.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:17px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stat b{font-size:26px;display:block}
+.stat span{font-size:13px;color:var(--muted)}
+.stat.high b{color:var(--high)}.stat.mid b{color:var(--mid)}.stat.low b{color:var(--low)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--ink2);border-bottom:2px solid var(--line);padding:8px 8px;font-size:13px}
+td{border-bottom:1px solid var(--line);padding:8px 8px}
+tr.click{cursor:pointer}tr.click:hover{background:#f5fafa}
+.badge{display:inline-block;white-space:nowrap;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:600}
+.b-rendah{background:var(--lowbg);color:var(--low)}.b-sedang{background:var(--midbg);color:var(--mid)}.b-tinggi{background:var(--highbg);color:var(--high)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+input,select,textarea{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;font-family:inherit}
+textarea{width:100%;min-height:70px}
+label{display:block;font-size:13px;color:var(--ink2);margin:10px 0 4px}
+.btn{background:var(--brand);color:#fff;border:0;padding:9px 15px;border-radius:8px;font-size:14px;cursor:pointer;font-weight:600}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.btn.sm{padding:6px 11px;font-size:13px}
+.grid2{display:grid;grid-template-columns:minmax(300px,400px) 1fr;gap:18px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row2 input,.row2 select{width:100%}
+.score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ring{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring>div{width:92px;height:92px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+.ring b{font-size:28px;display:block;line-height:1}.ring span{font-size:11.5px;color:var(--muted)}
+.f{display:grid;grid-template-columns:210px 1fr 64px;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.bar{height:10px;background:#eef2f4;border-radius:5px;position:relative}
+.bar i{position:absolute;top:0;height:10px;border-radius:5px}
+.mid-line{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#9aa9b3}
+.ctx{font-size:11px;color:var(--muted)}
+ul.saran{margin:6px 0 0;padding-left:20px}ul.saran li{margin:4px 0}
+.overlay{position:fixed;inset:0;background:rgba(20,35,47,.45);display:none;justify-content:flex-end;z-index:10}
+.overlay.on{display:flex}
+.panel{background:var(--bg);width:min(760px,100%);height:100%;overflow:auto;padding:20px}
+.panel .top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.panel h2{margin:0;font-size:19px}
+.close{margin-left:auto}
+.note{background:#eef6f7;border:1px solid #cfe3e6;border-radius:8px;padding:10px 12px;font-size:13px;color:var(--ink2)}
+.warn{background:#fff6e5;border-color:#f0d9a8}
+.tl{border-left:3px solid var(--brand2);padding:6px 10px;margin:8px 0;background:#fff;border-radius:0 8px 8px 0;font-size:13.5px}
+.tl small{color:var(--muted)}
+.login{max-width:380px;margin:60px auto}
+.login input{width:100%}
+.err{color:var(--high);font-size:13px;margin-top:8px;min-height:18px}
+.mode{font-size:11px;background:rgba(255,255,255,.18);padding:2px 7px;border-radius:6px;margin-left:6px}
+.hbar{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:8px 0}
+.hbar div{display:grid;place-items:center;color:#fff;font-size:12px;font-weight:600}
+.spark{display:flex;gap:4px;align-items:flex-end;height:40px}
+.spark div{width:22px;border-radius:3px 3px 0 0}
+.muted{color:var(--muted)}
+.kecil{font-size:12.5px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.jadwal{display:inline-block;font-size:12px;color:var(--brand);background:#e6f2f3;border-radius:6px;padding:1px 6px;margin-top:2px}
+@media(max-width:700px){
+  body{font-size:14px}
+  header{padding:10px 14px;gap:10px}
+  header h1{font-size:18px}
+  nav{margin-left:0;width:100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}
+  nav button{flex:none;padding:6px 10px;font-size:13px}
+  .who{display:none}
+  main{padding:14px 10px 30px}
+  .card{padding:14px 12px}
+  .stats{gap:8px}.stat{padding:10px 12px}.stat b{font-size:22px}
+  .hide-m{display:none}
+  td,th{padding:7px 5px}
+  .tools input,.tools select{flex:1 1 45%;min-width:0}
+  .f{grid-template-columns:1fr 1fr 46px;gap:6px;font-size:12.5px}
+  .panel{padding:12px}
+  .row2{grid-template-columns:1fr}
+  .ring{width:96px;height:96px}.ring>div{width:74px;height:74px}.ring b{font-size:23px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#0f5c63" stroke-width="2.2"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M6 10.5V15c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M21 9v5"/></svg></div>
+  <div><h1>SiagaStudi</h1><p>Sistem peringatan dini mahasiswa berisiko putus kuliah <span class="mode" id="mode"></span></p></div>
+  <nav id="nav" style="display:none">
+    <button data-t="dashboard" class="on">Dashboard</button>
+    <button data-t="simulasi">Simulasi</button>
+    <button data-t="unggah">Unggah Data</button>
+    <button data-t="laporan" class="kaprodi-only">Laporan Prodi</button>
+    <button data-t="model">Tentang Model</button>
+    <span class="who" id="who"></span>
+    <button id="keluar">Keluar</button>
+  </nav>
+</header>
+
+<main>
+  <!-- LOGIN -->
+  <section id="t-login" class="tab on">
+    <div class="card login">
+      <h2>Masuk</h2>
+      <p class="sub">Akun demo: <b>dosenpa1</b>, <b>dosenpa2</b>, atau <b>kaprodi</b>, kata sandi <b>demo123</b>.</p>
+      <label>Username</label><input id="lu" value="dosenpa1" autocomplete="username">
+      <label>Kata sandi</label><input id="lp" type="password" value="demo123" autocomplete="current-password">
+      <div class="btns" style="margin-top:14px"><button class="btn" id="masuk">Masuk</button></div>
+      <div class="err" id="lerr"></div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="t-dashboard" class="tab">
+    <div class="stats">
+      <div class="stat"><b id="s-total">0</b><span>Mahasiswa dipantau</span></div>
+      <div class="stat high"><b id="s-tinggi">0</b><span>Risiko tinggi</span></div>
+      <div class="stat mid"><b id="s-sedang">0</b><span>Risiko sedang</span></div>
+      <div class="stat low"><b id="s-belum">0</b><span>Berisiko, belum ditindaklanjuti</span></div>
+    </div>
+    <div class="card">
+      <h2 id="d-judul">Mahasiswa bimbingan</h2>
+      <p class="sub">Diurutkan dari skor risiko tertinggi. Klik baris untuk melihat alasan dan mencatat tindak lanjut.</p>
+      <div class="tools">
+        <input id="cari" placeholder="Cari nama atau kode">
+        <select id="ftingkat"><option value="">Semua tingkat</option><option>tinggi</option><option>sedang</option><option>rendah</option></select>
+        <select id="fangkatan"><option value="">Semua angkatan</option></select>
+        <select id="fstatus"><option value="">Semua status</option><option value="belum">Belum ditindaklanjuti</option><option value="sudah">Sudah ditindaklanjuti</option></select>
+      </div>
+      <div class="tw"><table><thead><tr><th class="hide-m">Kode</th><th>Nama</th><th class="hide-m">Angkatan</th><th class="kaprodi-only hide-m">Dosen PA</th><th class="hide-m">Data</th><th>Skor</th><th>Tingkat</th><th>Tindak lanjut</th></tr></thead>
+      <tbody id="tbody"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- SIMULASI -->
+  <section id="t-simulasi" class="tab">
+    <div class="grid2">
+      <div class="card">
+        <h2>Simulasi skor</h2>
+        <p class="sub">Ubah data untuk melihat pengaruhnya terhadap risiko. Hasil simulasi tidak disimpan.</p>
+        <label>Tahap data</label>
+        <select id="sim-tahap" style="width:100%"><option value="awal">Akhir semester 1 (peringatan awal)</option><option value="lanjut">Akhir semester 2</option></select>
+        <div class="row2">
+          <div><label>IPS semester 1</label><input id="sim-ips1" type="number" step="0.01" min="0" max="4" value="2.6"></div>
+          <div><label>MK tidak lulus sem. 1</label><input id="sim-mk_gagal1" type="number" min="0" max="15" value="2"></div>
+          <div><label>Rasio kelulusan MK sem. 1</label><input id="sim-rasio_lulus1" type="number" step="0.05" min="0" max="1" value="0.67"></div>
+          <div class="s2"><label>IPS semester 2</label><input id="sim-ips2" type="number" step="0.01" min="0" max="4" value="2.4"></div>
+          <div class="s2"><label>MK tidak lulus sem. 2</label><input id="sim-mk_gagal2" type="number" min="0" max="15" value="2"></div>
+          <div class="s2"><label>Rasio kelulusan MK sem. 2</label><input id="sim-rasio_lulus2" type="number" step="0.05" min="0" max="1" value="0.6"></div>
+          <div><label>Menunggak pembayaran</label><select id="sim-tunggakan"><option value="0">Tidak</option><option value="1">Ya</option></select></div>
+          <div><label>UKT dibayar tepat waktu</label><select id="sim-ukt_lancar"><option value="1">Ya</option><option value="0">Tidak</option></select></div>
+          <div><label>Penerima beasiswa</label><select id="sim-beasiswa"><option value="0">Tidak</option><option value="1">Ya</option></select></div>
+          <div><label>Usia saat masuk</label><input id="sim-usia_masuk" type="number" min="16" max="60" value="19"></div>
+        </div>
+        <div class="tools" style="margin-top:14px"><button class="btn" id="sim-go">Hitung</button></div>
+        <div class="err" id="sim-err"></div>
+      </div>
+      <div class="card" id="sim-hasil"><p class="muted">Isi data lalu tekan Hitung.</p></div>
+    </div>
+  </section>
+
+  <!-- UNGGAH -->
+  <section id="t-unggah" class="tab">
+    <div class="card">
+      <h2>Unggah data mahasiswa (CSV)</h2>
+      <p class="sub">Data diambil dari SIAKAD dan bagian keuangan di akhir semester. Mahasiswa yang sudah ada akan diperbarui dan skornya dihitung ulang.</p>
+      <div class="note">Kolom yang dibutuhkan: <code>kode, nama, angkatan, ips1, mk_gagal1, rasio_lulus1, ips2, mk_gagal2, rasio_lulus2, tunggakan, ukt_lancar, beasiswa, usia_masuk</code>.
+      Kolom semester 2 boleh dikosongkan untuk mahasiswa baru; sistem otomatis memakai model tahap awal.</div>
+      <div class="tools" style="margin-top:14px"><input type="file" id="csv" accept=".csv"><button class="btn" id="unggah-go">Unggah dan hitung</button>
+      <button class="btn ghost sm" id="templat">Unduh templat CSV</button></div>
+      <div id="unggah-hasil"></div>
+    </div>
+  </section>
+
+  <!-- LAPORAN -->
+  <section id="t-laporan" class="tab">
+    <div class="stats">
+      <div class="stat"><b id="l-total">0</b><span>Total mahasiswa</span></div>
+      <div class="stat high"><b id="l-tinggi">0</b><span>Risiko tinggi</span></div>
+      <div class="stat"><b id="l-cakupan">0%</b><span>Mahasiswa berisiko yang sudah ditindaklanjuti</span></div>
+      <div class="stat"><b id="l-ub">-</b><span>Prediksi dinilai sesuai oleh dosen PA</span></div>
+    </div>
+    <div class="card"><h2>Sebaran tingkat risiko</h2><div class="hbar" id="l-bar"></div><p class="sub" id="l-bar-ket"></p></div>
+    <div class="card"><h2>Per dosen PA</h2><div class="tw"><table><thead><tr><th>Dosen PA</th><th>Mahasiswa</th><th>Risiko tinggi</th><th>Berisiko yang sudah ditindaklanjuti</th></tr></thead><tbody id="l-pa"></tbody></table></div></div>
+    <div class="card"><h2>Jenis tindak lanjut</h2><div id="l-jenis" class="kecil"></div></div>
+    <div class="card"><h2>Log aktivitas</h2><p class="sub">Setiap akses ke data mahasiswa tercatat untuk keperluan tata kelola data.</p>
+      <div class="tw"><table><thead><tr><th>Waktu</th><th>Pengguna</th><th>Aksi</th><th>Detail</th></tr></thead><tbody id="l-audit"></tbody></table></div></div>
+  </section>
+
+  <!-- MODEL -->
+  <section id="t-model" class="tab"><div id="model-isi"></div></section>
+</main>
+
+<!-- PANEL DETAIL -->
+<div class="overlay" id="ov"><div class="panel" id="panel"></div></div>
+
+<script id="embedded" type="application/json">{"model": {"versi": "2.0", "dataset": "UCI Predict Students' Dropout and Academic Success", "label": {"ips1": "IPS semester 1", "mk_lulus1": "MK lulus semester 1", "mk_gagal1": "MK tidak lulus semester 1", "rasio_lulus1": "Rasio kelulusan MK semester 1", "mk_tanpa_ujian1": "MK tanpa ujian semester 1", "ips2": "IPS semester 2", "mk_lulus2": "MK lulus semester 2", "mk_gagal2": "MK tidak lulus semester 2", "rasio_lulus2": "Rasio kelulusan MK semester 2", "mk_tanpa_ujian2": "MK tanpa ujian semester 2", "tunggakan": "Menunggak pembayaran", "ukt_lancar": "UKT dibayar tepat waktu", "beasiswa": "Penerima beasiswa", "usia_masuk": "Usia saat masuk"}, "tahap": {"awal": {"fitur": ["ips1", "mk_gagal1", "rasio_lulus1", "tunggakan", "ukt_lancar", "beasiswa", "usia_masuk"], "mean": [2.1232446088649852, 1.5608929076010172, 0.6971163983389189, 0.11669963266459452, 0.883017801638881, 0.2452670245832156, 23.192992370726195], "scale": [0.9762623784777642, 1.9843715159211806, 0.3670655001594837, 0.3210620320133568, 0.32139907222597336, 0.430245408151339, 7.421991147160302], "coef": [-0.06204307702217231, 0.8092363611057949, -0.6728830707556104, 0.22707594961942165, -0.7354900606596569, -0.2952950805455205, 0.26692573480123666], "intercept": -0.2150080263867437, "metrik": {"accuracy": 0.8441, "precision": 0.7517, "recall": 0.7676, "f1": 0.7596, "auc": 0.8976}}, "lanjut": {"fitur": ["mk_gagal1", "ips2", "mk_gagal2", "rasio_lulus2", "tunggakan", "ukt_lancar", "beasiswa", "usia_masuk"], "mean": [1.5608929076010172, 2.041958348319112, 1.7900536874823396, 0.6601090252834348, 0.11669963266459452, 0.883017801638881, 0.2452670245832156, 23.192992370726195], "scale": [1.9843715159211806, 1.0472060860632582, 2.1448671053546695, 0.3839564478794537, 0.3210620320133568, 0.32139907222597336, 0.430245408151339, 7.421991147160302], "coef": [0.4241848196369585, -0.11891167424009136, 0.6170896442112411, -0.7880522189121171, 0.19981458212429953, -0.6978303424555848, -0.24850786571188935, 0.2866106125079423], "intercept": -0.2695931416691777, "metrik": {"accuracy": 0.8712, "precision": 0.776, "recall": 0.8415, "f1": 0.8074, "auc": 0.9252}}}}, "contoh": [{"id": 1, "kode": "MHS-001", "nama": "Andi Pratama", "angkatan": 2024, "pa_id": 1, "ips1": 2.48, "mk_gagal1": 1.0, "rasio_lulus1": 0.8333333333333334, "ips2": 2.2, "mk_gagal2": 5.0, "rasio_lulus2": 0.16666666666666666, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 21.0}, {"id": 2, "kode": "MHS-002", "nama": "Bunga Wulandari", "angkatan": 2025, "pa_id": 1, "ips1": 3.066666666666667, "mk_gagal1": 0.0, "rasio_lulus1": 1.0, "ips2": null, "mk_gagal2": null, "rasio_lulus2": null, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 1.0, "usia_masuk": 23.0}, {"id": 3, "kode": "MHS-003", "nama": "Citra Nugroho", "angkatan": 2024, "pa_id": 2, "ips1": 2.7, "mk_gagal1": 0.0, "rasio_lulus1": 1.0, "ips2": 2.6, "mk_gagal2": 0.0, "rasio_lulus2": 1.0, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 20.0}, {"id": 4, "kode": "MHS-004", "nama": "Dimas Lestari", "angkatan": 2025, "pa_id": 2, "ips1": 2.566666666666667, "mk_gagal1": 0.0, "rasio_lulus1": 1.0, "ips2": null, "mk_gagal2": null, "rasio_lulus2": null, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 18.0}, {"id": 5, "kode": "MHS-005", "nama": "Eka Hidayat", "angkatan": 2024, "pa_id": 1, "ips1": 0.0, "mk_gagal1": 5.0, "rasio_lulus1": 0.0, "ips2": 0.0, "mk_gagal2": 5.0, "rasio_lulus2": 0.0, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 28.0}, {"id": 6, "kode": "MHS-006", "nama": "Fajar Anggraini", "angkatan": 2025, "pa_id": 1, "ips1": 2.2, "mk_gagal1": 1.0, "rasio_lulus1": 0.8, "ips2": null, "mk_gagal2": null, "rasio_lulus2": null, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 19.0}, {"id": 7, "kode": "MHS-007", "nama": "Gita Saputra", "angkatan": 2024, "pa_id": 2, "ips1": 3.4, "mk_gagal1": 5.0, "rasio_lulus1": 0.16666666666666666, "ips2": 3.4, "mk_gagal2": 5.0, "rasio_lulus2": 0.16666666666666666, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 20.0}, {"id": 8, "kode": "MHS-008", "nama": "Hadi Rahmawati", "angkatan": 2025, "pa_id": 2, "ips1": 0.0, "mk_gagal1": 6.0, "rasio_lulus1": 0.0, "ips2": null, "mk_gagal2": null, "rasio_lulus2": null, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 58.0}, {"id": 9, "kode": "MHS-009", "nama": "Intan Pratama", "angkatan": 2024, "pa_id": 1, "ips1": 2.2, "mk_gagal1": 5.0, "rasio_lulus1": 0.16666666666666666, "ips2": 0.0, "mk_gagal2": 6.0, "rasio_lulus2": 0.0, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 1.0, "usia_masuk": 18.0}, {"id": 10, "kode": "MHS-010", "nama": "Joko Wulandari", "angkatan": 2025, "pa_id": 1, "ips1": 2.2800000000000002, "mk_gagal1": 1.0, "rasio_lulus1": 0.8333333333333334, "ips2": null, "mk_gagal2": null, "rasio_lulus2": null, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 33.0}, {"id": 11, "kode": "MHS-011", "nama": "Kartika Nugroho", "angkatan": 2024, "pa_id": 2, "ips1": 2.35, "mk_gagal1": 1.0, "rasio_lulus1": 0.8, "ips2": 2.3600000000000003, "mk_gagal2": 0.0, "rasio_lulus2": 1.0, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 20.0}, {"id": 12, "kode": "MHS-012", "nama": "Lukman Lestari", "angkatan": 2025, "pa_id": 2, "ips1": 2.6, "mk_gagal1": 2.0, "rasio_lulus1": 0.6666666666666666, "ips2": null, "mk_gagal2": null, "rasio_lulus2": null, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 18.0}, {"id": 13, "kode": "MHS-013", "nama": "Maya Hidayat", "angkatan": 2024, "pa_id": 1, "ips1": 2.685714285714286, "mk_gagal1": 0.0, "rasio_lulus1": 1.0, "ips2": 2.5, "mk_gagal2": 0.0, "rasio_lulus2": 1.0, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 1.0, "usia_masuk": 18.0}, {"id": 14, "kode": "MHS-014", "nama": "Nanda Anggraini", "angkatan": 2025, "pa_id": 1, "ips1": 3.09375, "mk_gagal1": 0.0, "rasio_lulus1": 1.0, "ips2": null, "mk_gagal2": null, "rasio_lulus2": null, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 31.0}, {"id": 15, "kode": "MHS-015", "nama": "Oki Saputra", "angkatan": 2024, "pa_id": 2, "ips1": 0.0, "mk_gagal1": 5.0, "rasio_lulus1": 0.0, "ips2": 0.0, "mk_gagal2": 5.0, "rasio_lulus2": 0.0, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 19.0}, {"id": 16, "kode": "MHS-016", "nama": "Putri Rahmawati", "angkatan": 2025, "pa_id": 2, "ips1": 2.55, "mk_gagal1": 2.0, "rasio_lulus1": 0.6666666666666666, "ips2": null, "mk_gagal2": null, "rasio_lulus2": null, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 19.0}, {"id": 17, "kode": "MHS-017", "nama": "Rizki Pratama", "angkatan": 2024, "pa_id": 1, "ips1": 2.1142857142857143, "mk_gagal1": 0.0, "rasio_lulus1": 1.0, "ips2": 2.2800000000000002, "mk_gagal2": 1.0, "rasio_lulus2": 0.8333333333333334, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 1.0, "usia_masuk": 18.0}, {"id": 18, "kode": "MHS-018", "nama": "Sari Wulandari", "angkatan": 2025, "pa_id": 1, "ips1": 0.0, "mk_gagal1": 6.0, "rasio_lulus1": 0.0, "ips2": null, "mk_gagal2": null, "rasio_lulus2": null, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 22.0}, {"id": 19, "kode": "MHS-019", "nama": "Taufik Nugroho", "angkatan": 2024, "pa_id": 2, "ips1": 0.0, "mk_gagal1": 0.0, "rasio_lulus1": 0.0, "ips2": 0.0, "mk_gagal2": 0.0, "rasio_lulus2": 0.0, "tunggakan": 1.0, "ukt_lancar": 0.0, "beasiswa": 1.0, "usia_masuk": 19.0}, {"id": 20, "kode": "MHS-020", "nama": "Utami Lestari", "angkatan": 2025, "pa_id": 2, "ips1": 2.4571428571428573, "mk_gagal1": 0.0, "rasio_lulus1": 1.0, "ips2": null, "mk_gagal2": null, "rasio_lulus2": null, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 1.0, "usia_masuk": 18.0}, {"id": 21, "kode": "MHS-021", "nama": "Andi Hidayat", "angkatan": 2024, "pa_id": 1, "ips1": 2.43076923076923, "mk_gagal1": 2.0, "rasio_lulus1": 0.8571428571428571, "ips2": 2.58, "mk_gagal2": 2.0, "rasio_lulus2": 0.8333333333333334, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 20.0}, {"id": 22, "kode": "MHS-022", "nama": "Bunga Anggraini", "angkatan": 2025, "pa_id": 1, "ips1": 0.0, "mk_gagal1": 1.0, "rasio_lulus1": 0.0, "ips2": null, "mk_gagal2": null, "rasio_lulus2": null, "tunggakan": 0.0, "ukt_lancar": 0.0, "beasiswa": 0.0, "usia_masuk": 22.0}, {"id": 23, "kode": "MHS-023", "nama": "Citra Saputra", "angkatan": 2024, "pa_id": 2, "ips1": 2.84, "mk_gagal1": 0.0, "rasio_lulus1": 1.0, "ips2": 2.96, "mk_gagal2": 0.0, "rasio_lulus2": 1.0, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 21.0}, {"id": 24, "kode": "MHS-024", "nama": "Dimas Rahmawati", "angkatan": 2025, "pa_id": 2, "ips1": 3.0, "mk_gagal1": 5.0, "rasio_lulus1": 0.16666666666666666, "ips2": null, "mk_gagal2": null, "rasio_lulus2": null, "tunggakan": 1.0, "ukt_lancar": 0.0, "beasiswa": 0.0, "usia_masuk": 50.0}, {"id": 25, "kode": "MHS-025", "nama": "Eka Pratama", "angkatan": 2024, "pa_id": 1, "ips1": 2.5714285714285716, "mk_gagal1": 0.0, "rasio_lulus1": 1.0, "ips2": 2.52, "mk_gagal2": 1.0, "rasio_lulus2": 0.8333333333333334, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 28.0}, {"id": 26, "kode": "MHS-026", "nama": "Fajar Wulandari", "angkatan": 2025, "pa_id": 1, "ips1": 2.7, "mk_gagal1": 3.0, "rasio_lulus1": 0.8695652173913043, "ips2": null, "mk_gagal2": null, "rasio_lulus2": null, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 1.0, "usia_masuk": 28.0}, {"id": 27, "kode": "MHS-027", "nama": "Gita Nugroho", "angkatan": 2024, "pa_id": 2, "ips1": 2.333333333333333, "mk_gagal1": 3.0, "rasio_lulus1": 0.5, "ips2": 2.3, "mk_gagal2": 2.0, "rasio_lulus2": 0.6666666666666666, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 19.0}, {"id": 28, "kode": "MHS-028", "nama": "Hadi Lestari", "angkatan": 2025, "pa_id": 2, "ips1": 2.84, "mk_gagal1": 0.0, "rasio_lulus1": 1.0, "ips2": null, "mk_gagal2": null, "rasio_lulus2": null, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 1.0, "usia_masuk": 20.0}, {"id": 29, "kode": "MHS-029", "nama": "Intan Hidayat", "angkatan": 2024, "pa_id": 1, "ips1": 2.48, "mk_gagal1": 0.0, "rasio_lulus1": 1.0, "ips2": 2.56, "mk_gagal2": 0.0, "rasio_lulus2": 1.0, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 19.0}, {"id": 30, "kode": "MHS-030", "nama": "Joko Anggraini", "angkatan": 2025, "pa_id": 1, "ips1": 2.5, "mk_gagal1": 2.0, "rasio_lulus1": 0.6666666666666666, "ips2": null, "mk_gagal2": null, "rasio_lulus2": null, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 19.0}, {"id": 31, "kode": "MHS-031", "nama": "Kartika Saputra", "angkatan": 2024, "pa_id": 2, "ips1": 2.3600000000000003, "mk_gagal1": 1.0, "rasio_lulus1": 0.8333333333333334, "ips2": 2.2800000000000002, "mk_gagal2": 1.0, "rasio_lulus2": 0.8333333333333334, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 18.0}, {"id": 32, "kode": "MHS-032", "nama": "Lukman Rahmawati", "angkatan": 2025, "pa_id": 2, "ips1": 2.32, "mk_gagal1": 0.0, "rasio_lulus1": 1.0, "ips2": null, "mk_gagal2": null, "rasio_lulus2": null, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 19.0}, {"id": 33, "kode": "MHS-033", "nama": "Maya Pratama", "angkatan": 2024, "pa_id": 1, "ips1": 2.5714285714285716, "mk_gagal1": 0.0, "rasio_lulus1": 1.0, "ips2": 2.65, "mk_gagal2": 1.0, "rasio_lulus2": 0.8, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 1.0, "usia_masuk": 18.0}, {"id": 34, "kode": "MHS-034", "nama": "Nanda Wulandari", "angkatan": 2025, "pa_id": 1, "ips1": 2.84, "mk_gagal1": 0.0, "rasio_lulus1": 1.0, "ips2": null, "mk_gagal2": null, "rasio_lulus2": null, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 22.0}, {"id": 35, "kode": "MHS-035", "nama": "Oki Nugroho", "angkatan": 2024, "pa_id": 2, "ips1": 3.2, "mk_gagal1": 0.0, "rasio_lulus1": 1.0, "ips2": 3.2, "mk_gagal2": 0.0, "rasio_lulus2": 1.0, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 1.0, "usia_masuk": 24.0}, {"id": 36, "kode": "MHS-036", "nama": "Putri Lestari", "angkatan": 2025, "pa_id": 2, "ips1": 2.4, "mk_gagal1": 1.0, "rasio_lulus1": 0.8, "ips2": null, "mk_gagal2": null, "rasio_lulus2": null, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 18.0}, {"id": 37, "kode": "MHS-037", "nama": "Rizki Hidayat", "angkatan": 2024, "pa_id": 1, "ips1": 2.6308571428571432, "mk_gagal1": 1.0, "rasio_lulus1": 0.875, "ips2": 2.6308571428571432, "mk_gagal2": 1.0, "rasio_lulus2": 0.875, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 18.0}, {"id": 38, "kode": "MHS-038", "nama": "Sari Anggraini", "angkatan": 2025, "pa_id": 1, "ips1": 2.35, "mk_gagal1": 3.0, "rasio_lulus1": 0.8, "ips2": null, "mk_gagal2": null, "rasio_lulus2": null, "tunggakan": 0.0, "ukt_lancar": 0.0, "beasiswa": 0.0, "usia_masuk": 57.0}, {"id": 39, "kode": "MHS-039", "nama": "Taufik Saputra", "angkatan": 2024, "pa_id": 2, "ips1": 2.3, "mk_gagal1": 0.0, "rasio_lulus1": 1.0, "ips2": 2.2, "mk_gagal2": 0.0, "rasio_lulus2": 1.0, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 20.0}, {"id": 40, "kode": "MHS-040", "nama": "Utami Rahmawati", "angkatan": 2025, "pa_id": 2, "ips1": 2.32, "mk_gagal1": 5.0, "rasio_lulus1": 0.5, "ips2": null, "mk_gagal2": null, "rasio_lulus2": null, "tunggakan": 0.0, "ukt_lancar": 1.0, "beasiswa": 0.0, "usia_masuk": 25.0}], "kartu": {"versi": "2.0", "dataset": {"nama": "UCI Predict Students' Dropout and Academic Success", "n": 4424, "dropout": 1421, "bukan_dropout": 3003, "n_latih": 3539, "n_uji": 885}, "tahap": {"awal": {"fitur": ["IPS semester 1", "MK tidak lulus semester 1", "Rasio kelulusan MK semester 1", "Menunggak pembayaran", "UKT dibayar tepat waktu", "Penerima beasiswa", "Usia saat masuk"], "metrik": {"accuracy": 0.8441, "precision": 0.7517, "recall": 0.7676, "f1": 0.7596, "auc": 0.8976}}, "lanjut": {"fitur": ["MK tidak lulus semester 1", "IPS semester 2", "MK tidak lulus semester 2", "Rasio kelulusan MK semester 2", "Menunggak pembayaran", "UKT dibayar tepat waktu", "Penerima beasiswa", "Usia saat masuk"], "metrik": {"accuracy": 0.8712, "precision": 0.776, "recall": 0.8415, "f1": 0.8074, "auc": 0.9252}}}, "batas": {"sedang": 35, "tinggi": 65}, "evaluasi": {"awal": {"metrik": {"accuracy": 0.8441, "precision": 0.7517, "recall": 0.7676, "f1": 0.7596, "auc": 0.8976}, "confusion": [[529, 72], [66, 218]], "keadilan": [{"atribut": "Gender", "kelompok": "Laki-laki", "n": 321, "dropout": 146, "accuracy": 0.8193, "precision": 0.8099, "recall": 0.7877, "f1": 0.7986, "auc": 0.8829}, {"atribut": "Gender", "kelompok": "Perempuan", "n": 564, "dropout": 138, "accuracy": 0.8582, "precision": 0.6959, "recall": 0.7464, "f1": 0.7203, "auc": 0.8989}, {"atribut": "Usia masuk", "kelompok": "Usia masuk <= 22", "n": 596, "dropout": 132, "accuracy": 0.8372, "precision": 0.6378, "recall": 0.6136, "f1": 0.6255, "auc": 0.8435}, {"atribut": "Usia masuk", "kelompok": "Usia masuk > 22", "n": 289, "dropout": 152, "accuracy": 0.8581, "precision": 0.8405, "recall": 0.9013, "f1": 0.8698, "auc": 0.9424}]}, "lanjut": {"metrik": {"accuracy": 0.8712, "precision": 0.776, "recall": 0.8415, "f1": 0.8074, "auc": 0.9252}, "confusion": [[532, 69], [45, 239]], "keadilan": [{"atribut": "Gender", "kelompok": "Laki-laki", "n": 321, "dropout": 146, "accuracy": 0.8349, "precision": 0.7888, "recall": 0.8699, "f1": 0.8274, "auc": 0.9147}, {"atribut": "Gender", "kelompok": "Perempuan", "n": 564, "dropout": 138, "accuracy": 0.8918, "precision": 0.7619, "recall": 0.8116, "f1": 0.786, "auc": 0.9223}, {"atribut": "Usia masuk", "kelompok": "Usia masuk <= 22", "n": 596, "dropout": 132, "accuracy": 0.8641, "precision": 0.6783, "recall": 0.7348, "f1": 0.7055, "auc": 0.8803}, {"atribut": "Usia masuk", "kelompok": "Usia masuk > 22", "n": 289, "dropout": 152, "accuracy": 0.8858, "precision": 0.8606, "recall": 0.9342, "f1": 0.8959, "auc": 0.9636}]}}}}</script>
+<script>
+"use strict";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const EMB = JSON.parse(document.getElementById("embedded").textContent);
+const FITUR = ["ips1","mk_gagal1","rasio_lulus1","ips2","mk_gagal2","rasio_lulus2","tunggakan","ukt_lancar","beasiswa","usia_masuk"];
+const JENIS = ["Konsultasi akademik","Rujukan ke bagian keuangan","Tutor sebaya","Penyesuaian beban SKS","Rujukan konseling","Menghubungi orang tua/wali","Lainnya"];
+const fmt = (v, d=2) => (v===null||v===undefined) ? "-" : Number(v).toFixed(d).replace(".", ",");
+const tgl = d => { if (!d) return "-"; const [y,m,dd] = d.split("-"); return `${Number(dd)} ${["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"][Number(m)-1]} ${y}`; };
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let ME = null, DATA = [];
+
+/* ================= MODEL (dipakai di mode demo tanpa server) ================= */
+const MDL = EMB ? EMB.model : null;
+const SARAN = {
+  mk_gagal1:"Bahas mata kuliah yang tidak lulus, susun rencana mengulang, dan tawarkan tutor sebaya.",
+  mk_gagal2:"Bahas mata kuliah yang tidak lulus, susun rencana mengulang, dan tawarkan tutor sebaya.",
+  rasio_lulus1:"Tinjau beban SKS semester berikutnya agar sesuai kemampuan mahasiswa.",
+  rasio_lulus2:"Tinjau beban SKS semester berikutnya agar sesuai kemampuan mahasiswa.",
+  ips1:"Tawarkan konsultasi akademik dan bantu menyusun strategi belajar.",
+  ips2:"Tawarkan konsultasi akademik dan bantu menyusun strategi belajar.",
+  tunggakan:"Rujuk ke bagian keuangan untuk membahas opsi cicilan atau keringanan.",
+  ukt_lancar:"Tanyakan kendala pembayaran UKT dan hubungkan dengan bagian keuangan.",
+  beasiswa:"Informasikan peluang beasiswa yang sedang dibuka.",
+  usia_masuk:"Tanyakan apakah mahasiswa bekerja dan pastikan jadwal kuliahnya memungkinkan."};
+const RENTANG = {ips1:[0,4],ips2:[0,4],mk_gagal1:[0,15],mk_gagal2:[0,15],rasio_lulus1:[0,1],rasio_lulus2:[0,1],tunggakan:[0,1],ukt_lancar:[0,1],beasiswa:[0,1],usia_masuk:[16,60]};
+function prediksiLokal(f, tahap){
+  tahap = tahap || (MDL.tahap.lanjut.fitur.every(k => f[k]!==null && f[k]!==undefined && f[k]!=="") ? "lanjut" : "awal");
+  const m = MDL.tahap[tahap], salah = [];
+  Object.keys(RENTANG).forEach(k => { const v = f[k], kosong = v===null||v===undefined||v===""||isNaN(v);
+    if (kosong) { if (m.fitur.includes(k)) salah.push(MDL.label[k]+" belum diisi"); }
+    else if (v<RENTANG[k][0]||v>RENTANG[k][1]) salah.push(`${MDL.label[k]} harus antara ${RENTANG[k][0]} dan ${RENTANG[k][1]}`); });
+  if (salah.length) throw new Error(salah.join("; "));
+  let z = m.intercept; const faktor = [];
+  m.fitur.forEach((k,i) => { const c = m.coef[i]*(Number(f[k])-m.mean[i])/m.scale[i]; z += c;
+    faktor.push({fitur:k,label:MDL.label[k],nilai:Number(f[k]),kontribusi:Math.round(c*1000)/1000,konteks:k==="usia_masuk"}); });
+  const p = 1/(1+Math.exp(-z)), skor = Math.round(p*100);
+  faktor.sort((a,b) => Math.abs(b.kontribusi)-Math.abs(a.kontribusi));
+  let saran = [...new Set(faktor.filter(x => x.kontribusi>0.15).map(x => SARAN[x.fitur]))].slice(0,3);
+  if (!saran.length) saran = ["Belum ada faktor risiko yang menonjol. Lanjutkan pemantauan rutin saat perwalian."];
+  return {tahap, skor, peluang:p, tingkat: skor>=65?"tinggi":skor>=35?"sedang":"rendah", faktor, saran, model_versi:MDL.versi};
+}
+
+/* ================= LAPISAN DATA: server (Flask) atau demo lokal ================= */
+const now = () => new Date().toISOString().slice(0,16).replace("T"," ");
+const API = {
+  async req(url, opt={}){
+    const r = await fetch(url, {credentials:"same-origin", headers: opt.body instanceof FormData ? {} : {"Content-Type":"application/json"}, ...opt});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || "Terjadi kesalahan");
+    return j;
+  },
+  me(){ return this.req("/api/me"); },
+  login(u,p){ return this.req("/api/login",{method:"POST",body:JSON.stringify({username:u,password:p})}); },
+  logout(){ return this.req("/api/logout",{method:"POST"}); },
+  daftar(){ return this.req("/api/mahasiswa"); },
+  detail(id){ return this.req("/api/mahasiswa/"+id); },
+  tindak(id,d){ return this.req(`/api/mahasiswa/${id}/tindak-lanjut`,{method:"POST",body:JSON.stringify(d)}); },
+  umpan(pid,d){ return this.req(`/api/prediksi/${pid}/umpan-balik`,{method:"POST",body:JSON.stringify(d)}); },
+  simulasi(d){ return this.req("/api/simulasi",{method:"POST",body:JSON.stringify(d)}); },
+  impor(file){ const fd = new FormData(); fd.append("file", file); return this.req("/api/import",{method:"POST",body:fd}); },
+  laporan(){ return this.req("/api/laporan"); },
+  audit(){ return this.req("/api/audit"); },
+  model(){ return this.req("/api/model"); },
+};
+const LOKAL = {
+  key:"siagastudi-demo-v3", s:null,
+  load(){ if (this.s) return this.s;
+    let s = null; try { s = JSON.parse(localStorage.getItem(this.key)); } catch(e) {}
+    if (!s) { s = {mhs:[], tindak:[], ub:{}, audit:[], sesi:null, nextId:1};
+      EMB.contoh.forEach(m => { const x = {...m}; x.pred = prediksiLokal(x); x.pred.id = s.nextId++; x.pred.dibuat = now(); x.riwayat=[{skor:x.pred.skor,tingkat:x.pred.tingkat,tahap:x.pred.tahap,dibuat:x.pred.dibuat}]; s.mhs.push(x); }); }
+    return this.s = s; },
+  save(){ try { localStorage.setItem(this.key, JSON.stringify(this.s)); } catch(e) {} },
+  log(aksi, detail=""){ this.s.audit.unshift({waktu:now(), pengguna:this.s.sesi?.nama||"-", aksi, detail}); this.s.audit = this.s.audit.slice(0,100); },
+  akun:{dosenpa1:{id:1,nama:"Dosen PA 1 (demo)",peran:"pa"},dosenpa2:{id:2,nama:"Dosen PA 2 (demo)",peran:"pa"},kaprodi:{id:3,nama:"Ketua Prodi (demo)",peran:"kaprodi"}},
+  async me(){ const s = this.load(); if (!s.sesi) throw new Error("belum masuk"); return s.sesi; },
+  async login(u,p){ const a = this.akun[u]; if (!a || p!=="demo123") throw new Error("Username atau kata sandi salah.");
+    this.load().sesi = a; this.log("login"); this.save(); return a; },
+  async logout(){ this.load().sesi = null; this.save(); },
+  baris(m){ const pa = Object.values(this.akun).find(a => a.id===m.pa_id);
+    return {...m, skor:m.pred.skor, tingkat:m.pred.tingkat, tahap:m.pred.tahap, prediksi_id:m.pred.id, nama_pa:pa?pa.nama:"-",
+      jml_tindak:this.s.tindak.filter(t => t.mhs_id===m.id).length,
+      jadwal_berikutnya:this.s.tindak.filter(t => t.mhs_id===m.id && t.jadwal_berikutnya && t.jadwal_berikutnya >= new Date().toISOString().slice(0,10)).map(t => t.jadwal_berikutnya).sort()[0] || null}; },
+  async daftar(){ const s = this.load(); return s.mhs.filter(m => s.sesi.peran==="kaprodi" || m.pa_id===s.sesi.id).map(m => this.baris(m)).sort((a,b) => b.skor-a.skor); },
+  async detail(id){ const s = this.load(), m = s.mhs.find(x => x.id===id); this.log("lihat_mahasiswa", m.kode); this.save();
+    return {mahasiswa:this.baris(m), prediksi:m.pred, riwayat:m.riwayat.slice().reverse(), tindak_lanjut:s.tindak.filter(t => t.mhs_id===id).slice().reverse(), umpan_balik:s.ub[m.pred.id]||null}; },
+  async tindak(id,d){ if (!d.jenis || !d.catatan.trim()) throw new Error("Jenis dan catatan wajib diisi.");
+    if (d.jadwal_berikutnya && d.jadwal_berikutnya < new Date().toISOString().slice(0,10)) throw new Error("Jadwal konsultasi berikutnya tidak boleh di masa lalu.");
+    const s = this.load(); s.tindak.push({...d, mhs_id:id, oleh:s.sesi.nama, tanggal:d.tanggal||now().slice(0,10)}); this.log("tambah_tindak_lanjut", s.mhs.find(x=>x.id===id).kode); this.save(); },
+  async umpan(pid,d){ const s = this.load(); s.ub[pid] = {...d, dibuat:now()}; this.log("umpan_balik", `prediksi ${pid}: ${d.penilaian}`); this.save(); },
+  async simulasi(d){ return prediksiLokal(d, d.tahap); },
+  async impor(file){ const s = this.load(), teks = (await file.text()).replace(/^\ufeff/,""), baris = teks.trim().split(/\r?\n/), kol = baris[0].split(",").map(x => x.trim());
+    let ok = 0; const gagal = [];
+    baris.slice(1).forEach((b,i) => { const v = b.split(","), r = {}; kol.forEach((k,j) => r[k] = (v[j]??"").trim());
+      try { const f = {}; FITUR.forEach(k => f[k] = r[k]==="" || r[k]===undefined ? null : Number(r[k]));
+        const pred = prediksiLokal(f); pred.id = s.nextId++; pred.dibuat = now();
+        let m = s.mhs.find(x => x.kode===r.kode);
+        if (!m) { m = {id: Math.max(0,...s.mhs.map(x=>x.id))+1, kode:r.kode, nama:r.nama||r.kode, angkatan:Number(r.angkatan)||0, pa_id: s.sesi.peran==="pa"?s.sesi.id:1, riwayat:[]}; s.mhs.push(m); }
+        Object.assign(m, f); m.pred = pred; m.riwayat.push({skor:pred.skor,tingkat:pred.tingkat,tahap:pred.tahap,dibuat:pred.dibuat}); ok++;
+      } catch(e) { gagal.push(`Baris ${i+2}: ${e.message}`); } });
+    this.log("impor_csv", `${ok} berhasil, ${gagal.length} gagal`); this.save(); return {berhasil:ok, gagal}; },
+  async laporan(){ const rows = (await this.daftar()), per_tingkat = {tinggi:0,sedang:0,rendah:0}, per_pa = {};
+    rows.forEach(r => { per_tingkat[r.tingkat]++; const p = per_pa[r.nama_pa] ||= {total:0,tinggi:0,ditindak:0}; p.total++; if (r.tingkat==="tinggi") p.tinggi++; if (r.tingkat!=="rendah" && r.jml_tindak>0) p.ditindak++; });
+    const perlu = rows.filter(r => r.tingkat!=="rendah"), ub = {}, jenis = {};
+    Object.values(this.s.ub).forEach(u => ub[u.penilaian] = (ub[u.penilaian]||0)+1);
+    this.s.tindak.forEach(t => jenis[t.jenis] = (jenis[t.jenis]||0)+1);
+    return {total:rows.length, per_tingkat, per_pa, cakupan: Math.round(100*perlu.filter(r=>r.jml_tindak>0).length/Math.max(1,perlu.length)), umpan_balik:ub, jenis_tindak:jenis}; },
+  async audit(){ return this.load().audit; },
+  async model(){ return EMB.kartu; },
+};
+let DS = API;
+
+/* ================= UI ================= */
+function warna(t){ return t==="tinggi"?"var(--high)":t==="sedang"?"var(--mid)":"var(--low)"; }
+function badge(t){ return `<span class="badge b-${t}">${t[0].toUpperCase()+t.slice(1)}</span>`; }
+function tampil(t){ $$(".tab").forEach(x => x.classList.toggle("on", x.id==="t-"+t)); $$("nav button[data-t]").forEach(b => b.classList.toggle("on", b.dataset.t===t));
+  if (t==="dashboard") muatDaftar(); if (t==="laporan") muatLaporan(); if (t==="model") muatModel(); }
+$$("nav button[data-t]").forEach(b => b.onclick = () => tampil(b.dataset.t));
+
+async function mulai(){
+  try { await API.me(); DS = API; } catch(e) {
+    if (e.message==="belum masuk") DS = API;
+    else if (EMB) { DS = LOKAL; } else { DS = API; }
+  }
+  $("#mode").textContent = DS===LOKAL ? "mode demo" : "server";
+  try { ME = await DS.me(); masuk(); } catch(e) { tampilLogin(); }
+}
+function tampilLogin(){ $("#nav").style.display="none"; $$(".tab").forEach(x => x.classList.toggle("on", x.id==="t-login")); }
+function masuk(){ $("#nav").style.display="flex"; $("#who").textContent = ME.nama;
+  $$(".kaprodi-only").forEach(x => x.style.display = ME.peran==="kaprodi" ? "" : "none");
+  $("#d-judul").textContent = ME.peran==="kaprodi" ? "Seluruh mahasiswa program studi" : "Mahasiswa bimbingan Anda";
+  tampil("dashboard"); }
+$("#masuk").onclick = async () => { $("#lerr").textContent = "";
+  try { ME = await DS.login($("#lu").value.trim(), $("#lp").value); masuk(); } catch(e) { $("#lerr").textContent = e.message; } };
+$("#lp").onkeydown = e => { if (e.key==="Enter") $("#masuk").click(); };
+$("#keluar").onclick = async () => { await DS.logout(); ME = null; tampilLogin(); };
+
+async function muatDaftar(){
+  DATA = await DS.daftar();
+  const ang = [...new Set(DATA.map(r => r.angkatan))].sort();
+  const sel = $("#fangkatan"), cur = sel.value;
+  sel.innerHTML = `<option value="">Semua angkatan</option>` + ang.map(a => `<option ${String(a)===cur?"selected":""}>${a}</option>`).join("");
+  $("#s-total").textContent = DATA.length;
+  $("#s-tinggi").textContent = DATA.filter(r => r.tingkat==="tinggi").length;
+  $("#s-sedang").textContent = DATA.filter(r => r.tingkat==="sedang").length;
+  $("#s-belum").textContent = DATA.filter(r => r.tingkat!=="rendah" && !r.jml_tindak).length;
+  renderTabel();
+}
+function renderTabel(){
+  const q = $("#cari").value.toLowerCase(), ft = $("#ftingkat").value, fa = $("#fangkatan").value, fs = $("#fstatus").value;
+  const rows = DATA.filter(r => (!q || (r.nama+r.kode).toLowerCase().includes(q)) && (!ft || r.tingkat===ft) && (!fa || String(r.angkatan)===fa)
+    && (!fs || (fs==="belum" ? !r.jml_tindak : r.jml_tindak>0)));
+  $("#tbody").innerHTML = rows.map(r => `<tr class="click" data-id="${r.id}"><td class="hide-m">${esc(r.kode)}</td><td>${esc(r.nama)}</td><td class="hide-m">${r.angkatan}</td>
+    <td class="kaprodi-only hide-m" style="${ME.peran==="kaprodi"?"":"display:none"}">${esc(r.nama_pa)}</td>
+    <td class="kecil muted hide-m">${r.tahap==="lanjut"?"Sem. 1-2":"Sem. 1"}</td><td><b>${r.skor}</b></td><td>${badge(r.tingkat)}</td>
+    <td class="kecil">${r.jml_tindak ? r.jml_tindak+" catatan" : (r.tingkat!=="rendah" ? '<span style="color:var(--high)">Belum</span>' : '<span class="muted">-</span>')}${r.jadwal_berikutnya?`<br><span class="jadwal">Konsultasi ${tgl(r.jadwal_berikutnya)}</span>`:""}</td></tr>`).join("")
+    || `<tr><td colspan="8" class="muted">Tidak ada data yang cocok.</td></tr>`;
+  $$("#tbody tr.click").forEach(tr => tr.onclick = () => bukaDetail(Number(tr.dataset.id)));
+}
+["#cari","#ftingkat","#fangkatan","#fstatus"].forEach(s => $(s).oninput = renderTabel);
+
+function blokHasil(h, judul=""){
+  const maxc = Math.max(1, ...h.faktor.map(f => Math.abs(f.kontribusi)));
+  return `<div class="score"><div class="ring" style="background:conic-gradient(${warna(h.tingkat)} ${h.skor*3.6}deg,#e7edf0 0)"><div><b>${h.skor}</b><span>dari 100</span></div></div>
+    <div><div class="muted kecil">${judul||"Skor risiko"}</div><div style="font-size:20px;font-weight:700;margin:4px 0">Risiko ${h.tingkat}</div>${badge(h.tingkat)}
+    <div class="kecil muted" style="margin-top:6px">Model ${h.tahap==="lanjut"?"tahap lanjut (data semester 1 dan 2)":"tahap awal (data semester 1)"}, versi ${h.model_versi}</div></div></div>
+    <h3 style="font-size:15px;margin:16px 0 4px">Faktor yang memengaruhi skor</h3>
+    <p class="kecil muted" style="margin:0 0 6px">Merah menaikkan risiko, hijau menurunkan risiko, dibandingkan rata-rata mahasiswa.</p>
+    ${h.faktor.map(f => { const w = Math.abs(f.kontribusi)/maxc*50, pos = f.kontribusi>0;
+      return `<div class="f"><div>${esc(f.label)}${f.konteks?'<div class="ctx">faktor konteks, bukan dasar penilaian</div>':""}</div>
+      <div class="bar"><span class="mid-line"></span><i style="${pos?`left:50%;width:${w}%;background:var(--high)`:`right:50%;width:${w}%;background:var(--low)`}"></i></div>
+      <div class="kecil" style="text-align:right">${f.fitur.startsWith("ips")||f.fitur.startsWith("rasio")?fmt(f.nilai):["tunggakan","ukt_lancar","beasiswa"].includes(f.fitur)?(f.nilai?"Ya":"Tidak"):fmt(f.nilai,0)}</div></div>`; }).join("")}
+    <h3 style="font-size:15px;margin:16px 0 4px">Saran tindak lanjut untuk dosen PA</h3><ul class="saran">${h.saran.map(s => `<li>${esc(s)}</li>`).join("")}</ul>`;
+}
+
+async function bukaDetail(id){
+  const d = await DS.detail(id), m = d.mahasiswa, p = d.prediksi;
+  const rw = d.riwayat.slice().reverse();
+  $("#panel").innerHTML = `<div class="top"><div><h2>${esc(m.nama)}</h2><div class="muted kecil">${esc(m.kode)} · Angkatan ${m.angkatan} · PA: ${esc(m.nama_pa)}</div></div>
+    <button class="btn ghost sm close" id="tutup">Tutup</button></div>
+    <div class="card">${blokHasil(p, "Skor risiko terbaru ("+esc(p.dibuat||"")+")")}
+      <div class="note" style="margin-top:14px">Skor ini adalah alat bantu, bukan keputusan. Label risiko hanya terlihat oleh dosen PA dan kaprodi, dan dipakai untuk menawarkan bantuan, bukan untuk memberi sanksi.</div></div>
+    <div class="card"><h2>Apakah prediksi ini sesuai dengan kondisi mahasiswa?</h2>
+      <p class="sub">Penilaian dosen PA dipakai untuk memantau kesalahan prediksi dan melatih ulang model.</p>
+      <div class="tools"><button class="btn sm ${d.umpan_balik?.penilaian==="sesuai"?"":"ghost"}" data-ub="sesuai">Sesuai</button>
+      <button class="btn sm ${d.umpan_balik?.penilaian==="tidak_sesuai"?"":"ghost"}" data-ub="tidak_sesuai">Tidak sesuai</button>
+      <input id="ub-alasan" placeholder="Alasan (opsional)" style="flex:1" value="${esc(d.umpan_balik?.alasan||"")}"></div>
+      ${d.umpan_balik?`<div class="kecil muted">Penilaian tersimpan: ${d.umpan_balik.penilaian==="sesuai"?"sesuai":"tidak sesuai"}.</div>`:""}</div>
+    <div class="card"><h2>Riwayat skor</h2><div class="spark">${rw.map(r => `<div title="${r.dibuat}: ${r.skor}" style="height:${Math.max(4,r.skor*0.4)}px;background:${warna(r.tingkat)}"></div>`).join("")}</div>
+      <div class="kecil muted">${rw.length} kali perhitungan. Terakhir: ${rw[rw.length-1].skor} (${rw[rw.length-1].tingkat}).</div></div>
+    <div class="card"><h2>Catatan tindak lanjut</h2>
+      <div class="row2"><div><label>Jenis</label><select id="tl-jenis">${JENIS.map(j => `<option>${j}</option>`).join("")}</select></div>
+      <div><label>Status</label><select id="tl-status"><option value="direncanakan">Direncanakan</option><option value="selesai">Selesai</option></select></div>
+      <div><label>Jadwal konsultasi berikutnya (opsional)</label><input type="date" id="tl-jadwal" min="${new Date().toISOString().slice(0,10)}"></div></div>
+      <label>Catatan</label><textarea id="tl-catatan" placeholder="Contoh: mahasiswa bekerja shift malam, disepakati konsultasi tiap dua minggu"></textarea>
+      <div class="tools" style="margin-top:8px"><button class="btn sm" id="tl-simpan">Simpan catatan</button><span class="err" id="tl-err"></span></div>
+      ${d.tindak_lanjut.map(t => `<div class="tl"><b>${esc(t.jenis)}</b> · ${esc(t.status)}<br>${esc(t.catatan)}<br><small>${esc(t.tanggal)} oleh ${esc(t.oleh)}</small>${t.jadwal_berikutnya?`<br><span class="jadwal">Konsultasi berikutnya: ${tgl(t.jadwal_berikutnya)}</span>`:""}</div>`).join("") || '<p class="muted kecil">Belum ada catatan.</p>'}</div>`;
+  $("#ov").classList.add("on");
+  $("#tutup").onclick = () => { $("#ov").classList.remove("on"); muatDaftar(); };
+  $$("[data-ub]").forEach(b => b.onclick = async () => { await DS.umpan(p.id, {penilaian:b.dataset.ub, alasan:$("#ub-alasan").value}); bukaDetail(id); });
+  $("#tl-simpan").onclick = async () => { try { await DS.tindak(id, {jenis:$("#tl-jenis").value, status:$("#tl-status").value, catatan:$("#tl-catatan").value, jadwal_berikutnya:$("#tl-jadwal").value}); bukaDetail(id); }
+    catch(e) { $("#tl-err").textContent = e.message; } };
+}
+$("#ov").onclick = e => { if (e.target.id==="ov") { $("#ov").classList.remove("on"); muatDaftar(); } };
+
+function aturSim(){ const lanjut = $("#sim-tahap").value==="lanjut"; $$(".s2").forEach(x => x.style.display = lanjut ? "" : "none"); }
+$("#sim-tahap").onchange = aturSim; aturSim();
+$("#sim-go").onclick = async () => { $("#sim-err").textContent = "";
+  const d = {tahap:$("#sim-tahap").value}; FITUR.forEach(k => { const v = $("#sim-"+k).value; d[k] = v==="" ? null : Number(v); });
+  try { $("#sim-hasil").innerHTML = blokHasil(await DS.simulasi(d), "Hasil simulasi"); } catch(e) { $("#sim-err").textContent = e.message; } };
+
+$("#unggah-go").onclick = async () => { const f = $("#csv").files[0]; if (!f) { $("#unggah-hasil").innerHTML = '<p class="err">Pilih file CSV terlebih dahulu.</p>'; return; }
+  try { const r = await DS.impor(f);
+    $("#unggah-hasil").innerHTML = `<div class="note" style="margin-top:12px"><b>${r.berhasil}</b> mahasiswa berhasil diproses.${r.gagal.length?`<br><b>${r.gagal.length}</b> baris dilewati:<br>${r.gagal.map(esc).join("<br>")}`:""}</div>`; }
+  catch(e) { $("#unggah-hasil").innerHTML = `<p class="err">${esc(e.message)}</p>`; } };
+$("#templat").onclick = () => { const t = "kode,nama,angkatan,ips1,mk_gagal1,rasio_lulus1,ips2,mk_gagal2,rasio_lulus2,tunggakan,ukt_lancar,beasiswa,usia_masuk\nMHS-101,Contoh Mahasiswa A,2025,2.45,2,0.67,,,,1,0,0,19\nMHS-102,Contoh Mahasiswa B,2024,3.20,0,1,3.10,0,1,0,1,1,18\n";
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t],{type:"text/csv"})); a.download = "templat_siagastudi.csv"; a.click(); };
+
+async function muatLaporan(){
+  const r = await DS.laporan(), au = await DS.audit();
+  $("#l-total").textContent = r.total; $("#l-tinggi").textContent = r.per_tingkat.tinggi; $("#l-cakupan").textContent = r.cakupan+"%";
+  const s = r.umpan_balik.sesuai||0, ts = r.umpan_balik.tidak_sesuai||0; $("#l-ub").textContent = s+ts ? Math.round(100*s/(s+ts))+"%" : "-";
+  const tot = Math.max(1, r.total);
+  $("#l-bar").innerHTML = ["tinggi","sedang","rendah"].map(t => r.per_tingkat[t] ? `<div style="width:${100*r.per_tingkat[t]/tot}%;background:${warna(t)}">${r.per_tingkat[t]}</div>` : "").join("");
+  $("#l-bar-ket").textContent = `Tinggi ${r.per_tingkat.tinggi}, sedang ${r.per_tingkat.sedang}, rendah ${r.per_tingkat.rendah} mahasiswa.`;
+  $("#l-pa").innerHTML = Object.entries(r.per_pa).map(([n,p]) => `<tr><td>${esc(n)}</td><td>${p.total}</td><td>${p.tinggi}</td><td>${p.ditindak}</td></tr>`).join("");
+  const j = Object.entries(r.jenis_tindak); $("#l-jenis").innerHTML = j.length ? j.map(([k,v]) => `${esc(k)}: <b>${v}</b>`).join("<br>") : '<span class="muted">Belum ada tindak lanjut tercatat.</span>';
+  $("#l-audit").innerHTML = au.slice(0,30).map(a => `<tr><td class="kecil">${esc(a.waktu)}</td><td>${esc(a.pengguna)}</td><td>${esc(a.aksi)}</td><td class="kecil">${esc(a.detail)}</td></tr>`).join("");
+}
+
+async function muatModel(){
+  const k = await DS.model(), pct = v => fmt(v*100,1)+"%";
+  const tbl = t => { const e = k.evaluasi[t], m = e.metrik, c = e.confusion;
+    return `<table style="margin:8px 0"><tr><th>Akurasi</th><th>Precision</th><th>Recall</th><th>F1</th><th>AUC</th></tr>
+      <tr><td>${pct(m.accuracy)}</td><td>${pct(m.precision)}</td><td><b>${pct(m.recall)}</b></td><td>${fmt(m.f1)}</td><td>${fmt(m.auc,3)}</td></tr></table>
+      <div class="kecil muted">Dari ${c[1][0]+c[1][1]} mahasiswa yang benar-benar putus kuliah di data uji, ${c[1][1]} berhasil ditandai. ${c[0][1]} mahasiswa ditandai berisiko padahal tidak putus kuliah.</div>
+      <h3 style="font-size:14px;margin:12px 0 4px">Kinerja per kelompok (pemeriksaan keadilan)</h3>
+      <table><tr><th>Kelompok</th><th>Jumlah</th><th>Recall</th><th>Precision</th></tr>${e.keadilan.map(a => `<tr><td>${esc(a.kelompok)}</td><td>${a.n}</td><td>${pct(a.recall)}</td><td>${pct(a.precision)}</td></tr>`).join("")}</table>`; };
+  $("#model-isi").innerHTML = `<div class="card"><h2>Cara kerja</h2><p class="sub">Versi model ${k.versi}</p>
+    <p>SiagaStudi memakai <b>logistic regression</b>, model yang bobot setiap faktornya dapat dibaca langsung, sehingga setiap skor dapat dijelaskan.
+    Model dilatih dan diuji dengan dataset publik <b>${esc(k.dataset.nama||k.dataset)}</b> berisi ${Number(k.dataset.n||4424).toLocaleString("id-ID")} mahasiswa nyata.
+    Ada dua tahap: <b>tahap awal</b> dipakai di akhir semester 1, dan <b>tahap lanjut</b> dipakai setelah data semester 2 tersedia.</p>
+    <p>Skor = peluang putus kuliah × 100. Tingkat: rendah di bawah ${k.batas.sedang}, sedang ${k.batas.sedang} sampai ${k.batas.tinggi-1}, tinggi ${k.batas.tinggi} ke atas.</p></div>
+    <div class="card"><h2>Tahap awal (akhir semester 1)</h2><p class="sub">Fitur: ${k.tahap.awal.fitur.map(esc).join(", ")}</p>${tbl("awal")}</div>
+    <div class="card"><h2>Tahap lanjut (akhir semester 2)</h2><p class="sub">Fitur: ${k.tahap.lanjut.fitur.map(esc).join(", ")}</p>${tbl("lanjut")}</div>
+    <div class="card note warn"><b>Keterbatasan.</b> Data berasal dari perguruan tinggi di Portugal, sehingga model perlu dikalibrasi ulang dengan data kampus pengguna sebelum dipakai penuh.
+    Recall untuk mahasiswa yang masuk di usia muda lebih rendah daripada yang masuk di usia lebih tua, sehingga dosen PA tetap perlu memantau mahasiswa dengan skor sedang.
+    Data kehadiran dan aktivitas LMS belum tersedia di dataset ini dan direncanakan masuk pada versi berikutnya.</div>`;
+}
+
+mulai();
+</script>
+</body>
+</html>
